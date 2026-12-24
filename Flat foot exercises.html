@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <title>Flat foot exercises</title>
+        <meta name="claude:search" content="A nine-exercise flat foot routine with a dose selector, hold and countdown timers, tap counters and a done tracker.">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+        <style>
+            :root{
+                color-scheme:dark;
+                --bg:#0b0d0c;
+                --panel:#171b19;
+                --line:#3b443d;
+                --ink:#f5f8f3;
+                --mute:#c3ccc1;
+                --acc:#477ff7;
+                --on:#0b0d0c;
+                --d:'Space Grotesk',sans-serif;
+                box-sizing:border-box;
+                padding-top:env(safe-area-inset-top,0px);
+                padding-bottom:env(safe-area-inset-bottom,0px)
+            }
+
+            *{
+                box-sizing:border-box
+            }
+
+            body{
+                margin:0;
+                background:var(--bg);
+                color:var(--ink);
+                font:16px/1.5 'DM Sans',sans-serif;
+            }
+
+            main{
+                max-width:1080px;
+                margin:auto;
+                padding:0 18px 32px;
+            }
+
+            header{
+                display:flex;
+                justify-content:space-between;
+                padding:20px 0;
+                border-bottom:1px solid var(--line);
+                font:700 15px var(--d);
+            }
+
+            header span+span, small, p{
+                color:var(--mute)
+            }
+
+            h1 {
+                font:700 clamp(34px,8vw,48px)/1.02 var(--d);
+                letter-spacing:-1.5px;
+                margin:32px 0 8px;
+            }
+
+            h1 span{
+                color:var(--acc)
+            }
+
+            h2{
+                font:700 20px var(--d);
+                margin:0;
+            }
+
+            p {
+                margin:6px 0
+            }
+
+            .stats{
+                display:grid;
+                grid-template-columns:repeat(3,1fr);
+                gap:10px;
+                margin:24px 0;
+            }
+
+            .card,#list{
+                background:var(--panel);
+                border:1px solid var(--line);
+                border-radius:12px;
+            }
+
+            .card{
+                padding:14px
+            }
+
+            .card b{
+                display:block;
+                font:700 30px var(--d);
+                color:var(--acc);
+            }
+
+            progress {
+                display:block;
+                width:100%;
+                height:6px;
+                accent-color:var(--acc);
+            }
+
+            .week{
+                display:flex;
+                gap:6px;
+                margin:4px 0 24px;
+            }
+
+            .week div {
+                flex:1;
+                text-align:center;
+                color:var(--mute);
+                border-bottom:3px solid var(--line);
+                padding:4px 0;
+            }
+
+            .week .on {
+                color:var(--acc);
+                border-color:var(--acc);
+            }
+
+            .week .on::after{
+                content:' ✓';
+            }
+
+            .week .now{
+                color:var(--ink);
+                font-weight:700;
+            }
+
+            .layout{
+                display:grid;
+                grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+                gap:22px;
+                align-items:start;
+            }
+
+            aside {
+                position:sticky;
+                top:calc(env(safe-area-inset-top,0px) + 12px);
+            }
+
+            #list section{
+                padding:18px;
+                border-bottom:1px solid var(--line);
+            }
+
+            #list section:last-child {
+                border:0
+            }
+
+            #list section.done {
+                box-shadow:inset 4px 0 var(--acc)
+            } 
+
+            #list section.done h2::after {
+                content:' ✓';
+                color:var(--acc);
+            }
+
+            .row{
+                display:flex;
+                flex-wrap:wrap;
+                gap:8px;
+                margin-top:10px;
+                align-items:center;
+            }
+
+            button{
+                font:600 15px 'DM Sans',sans-serif;
+                min-height:44px;
+                padding:0 16px;
+                border-radius:8px;
+                border:1px solid #667066;
+                background:#0e110f;
+                color:var(--ink);
+                cursor:pointer;
+            }
+
+            button[aria-pressed="true"],button.go {
+                background:var(--acc);
+                border-color:var(--acc);
+                color:var(--on);
+            }
+
+            button.go{
+                flex:1;
+            }
+
+            button:focus-visible{
+                outline:3px solid #fff;
+                outline-offset:2px;
+            }
+
+            output {
+                display:block;
+                text-align:center;
+                font:700 44px var(--d);
+                font-variant-numeric:tabular-nums;
+                margin-top:10px;
+            }
+
+            small{
+                display:block;
+                text-align:center;
+                font-size:14px;
+            }
+
+            @media(max-width:760px){
+                .layout{
+                    grid-template-columns:1fr;
+                }
+
+                aside{
+                    position:static;
+                    order:-1
+                }
+
+                .card{
+                    padding:10px;
+                    font-size:13px;
+                }
+                .card b {
+                    font-size:24px;
+                }
+            }
+
+            summary{
+                cursor:pointer;
+                min-height:44px;
+                padding-top:10px;
+                color:var(--acc);
+                font-weight:600;
+            }
+
+            details svg{
+                display:block;
+                width:100%;
+                max-width:320px;
+                margin:auto;
+            }
+
+            .extra{
+                padding:18px;
+                border-bottom:1px solid var(--line);
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header><span>FOOT MODE</span><span>Daily routine</span></header>
+            <h1>Build your<br><span>arches.</span></h1>
+            <p>Start with a low count and stop if anything hurts. Exercises from the Mobility India sheet.</p>
+            <div class="stats">
+                <div class="card">Today<b id="pct">0%</b><progress id="bar" max="9" value="0"></progress></div>
+                <div class="card">Exercises<b id="num">0/9</b><span id="total"></span></div>
+                <div class="card">This week<b id="days">0</b>active days</div>
+            </div>
+            <p>Days you exercised this week (✓ fills in automatically)</p>
+            <div class="week" id="week"></div>
+            <div class="layout">
+                <div id="list"></div>
+                <aside class="card">
+                    <h2>Set all repetition counts</h2>
+                    <div class="row" id="levels"><button data-l="0">Lowest</button><button data-l="1">Second</button><button data-l="9">Highest</button></div>
+                    <p>Also sets minutes and object counts. Changing one restarts that exercise.</p>
+                    <div class="row"><button id="clear">Clear today’s progress</button></div>
+                </aside>
+            </div>
+        </main>
+        <script>
+        // type: hold = reps of 5s holds, time = countdown in minutes, count = tap counter
+        const X=[
+        ['Toes down','Bend your foot and pull your toes downwards. Hold for 5 seconds.','hold',[5,10,15,20]],
+        ['Forefoot pull','Pull your forefoot towards your lower leg. Hold for 5 seconds.','hold',[5,10,15,20]],
+        ['Towel curls','Pull a towel 1 metre with your toes.','count',[5,10,15]],
+        ['Ball rolling','Rock and roll a ball under your feet.','time',[2,3,5]],
+        ['Object pick-up','Pick up objects with your toes and drop them.','count',[10,20,30]],
+        ['Toe pulls','Put a thick rubber band around all your toes and spread them. Hold for 5 seconds.','hold',[5,10,15]],
+        ['Stand on toes','Stand on your toes for 5 counts.','hold',[10,15,20]],
+        ['Stand on heels','Stand on your heels for 5 counts.','hold',[10,15,20]],
+        ['Sand walking','Walk barefoot on sand, as much as possible (10 minutes).','time',[10]],
+        ['Short foot','Lift your arch without curling your toes. Hold for 5 seconds, each foot.','hold',[5,10,15]],
+
+        // H: [steps, body path, movement path]
+        const F='M70 10 L75 62 Q58 70 62 90 L150 90 Q170 86 162 78 L125 70 Q103 55 100 10';
+        const SIT='M45 25 a9 9 0 1 0 0.1 0 M45 43 L50 85 M47 55 L30 88 M10 95 H190';
+        const H=[
+        [['Sit with legs forward, hands behind you.','Point your foot and curl the toes down.','Hold 5 seconds, then relax.'],SIT+' M50 85 L140 87 L165 98','M175 70 Q188 82 178 96 m-7 -5 l7 5 l5 -8'],
+        [['Sit with legs straight.','Draw the front of your foot towards your shin, heel down.','Hold 5 seconds, then relax.'],SIT+' M50 85 L145 88 L150 62','M178 88 Q178 68 165 60 m10 0 l-10 0 l3 10'],
+        [['Sit on a chair with a towel flat under your foot.','Keep your heel down.','Scrunch the towel towards you with your toes.'],F+' M10 98 H115 q8 -12 16 0 q8 -12 16 0 H190','M180 82 H140 m8 -7 l-8 7 l8 7'],
+        [['Sit, or stand holding a support.','Put a small ball under your arch.','Roll slowly from heel to toes with light pressure.'],'M70 5 L78 50 Q62 60 65 76 L150 76 Q168 70 158 64 L125 57 Q105 45 102 5 M10 102 H190 M108 89 a12 12 0 1 0 0.1 0','M75 92 H45 m7 -6 l-7 6 l7 6 M145 92 H175 m-7 -6 l7 6 l-7 6'],
+        [['Sit with small objects and a cup on the floor.','Grip one object with your toes.','Lift it, drop it in the cup and repeat.'],F+' M10 100 H190 M165 70 L170 100 H185 L190 70','M145 62 Q165 35 178 62 m-9 -5 l9 5 l1 -11'],
+        [['Put a thick band around all your toes.','Spread your toes apart against the band.','Hold 5 seconds, then relax.'],'M60 105 Q55 70 60 50 M140 105 Q148 70 140 48 M60 50 q0 -18 8 -18 q8 0 8 18 q0 -24 9 -24 q9 0 9 24 q0 -28 9 -28 q9 0 9 28 q0 -30 9 -30 q9 0 9 30 q0 -34 10 -34 q11 0 10 36 M57 58 L142 56','M45 30 H15 m8 -6 l-8 6 l8 6 M155 30 H185 m-8 -6 l8 6 l-8 6'],
+        [['Stand tall and hold a wall or chair.','Rise onto the balls of your feet.','Count to 5, then lower slowly.'],'M75 5 L85 55 Q75 65 90 80 L125 98 H150 M105 5 L112 60 L150 92 M10 100 H190','M55 80 V40 m-7 8 l7 -8 l7 8'],
+        [['Stand holding a wall or chair.','Lift the front of both feet, resting on your heels.','Count to 5, then lower. Keep your hips over your heels.'],'M75 5 L78 70 Q68 95 90 98 L150 72 Q158 62 145 62 L112 70 L105 5 M10 102 H190','M175 95 V55 m-7 8 l7 -8 l7 8'],
+        [['Choose clean sand, free of sharp objects.','Walk barefoot at an easy pace.','Stop if your feet hurt.'],'M100 8 a9 9 0 1 0 0.1 0 M100 26 V62 L75 95 H65 M100 62 L122 95 H135 M100 36 L80 55 M100 36 L122 52 M10 100 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0','M140 40 H175 m-8 -7 l8 7 l-8 7'],
+        [['Sit or stand with your foot flat.','Draw the ball of your big toe towards your heel so the arch lifts.','Keep toes long and relaxed. Do not curl them. Hold 5 seconds.'],F+' M10 98 H190','M80 108 H145 M112 88 V68 m-6 8 l6 -8 l6 8'],
+        [['Lie on your side, knees bent, feet together.','Open the top knee without rolling your hips back.','Lower slowly. Switch sides.'],'M30 70 a9 9 0 1 0 0.1 0 M45 82 L100 90 L145 70 L125 96 M100 90 L150 95 L125 100 M10 105 H190','M150 62 Q150 40 130 35 m8 -5 l-8 5 l7 8'],
+        [['Lie on your side, bottom knee bent for balance.','Keep the top leg straight, slightly behind you, toes forward.','Raise it to about hip height or a little above, then lower slowly.'],'M30 70 a9 9 0 1 0 0.1 0 M45 82 L100 90 L140 100 L115 103 M100 90 L175 55 M10 106 H190','M185 85 V45 m-7 8 l7 -8 l7 8']];
+        const KEY='flatfoot',today=new Date().toDateString();
+        let s={day:today,dose:{},done:{}};
+        try{const v=JSON.parse(localStorage.getItem(KEY));if(v){s.dose=v.dose||{};s.hist=v.hist||{};if(v.day===today)s.done=v.done||{}}}catch(e){}
+        const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+        let audio,stopActive=null;
+        function beep(f=880){try{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.18)}catch(e){}}
+        const total=()=>{const n=X.slice(0,9).filter((_,i)=>s.done[i]).length,$=id=>document.getElementById(id);
+        s.hist=s.hist||{};s.hist[today]=Object.values(s.done).filter(Boolean).length;save();
+        $('bar').value=n;$('pct').textContent=Math.round(n/X.length*100)+'%';$('num').textContent=n+'/'+X.length;$('total').textContent=n===X.length?'all done':'done today';
+        const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);let active=0;$('week').innerHTML='';
+        'MTWTFSS'.split('').forEach((l,k)=>{const d=new Date(mon);d.setDate(mon.getDate()+k);const key=d.toDateString(),c=document.createElement('div');if(s.hist[key]){active++;c.className='on'}if(key===today)c.classList.add('now');c.textContent=l;$('week').append(c)});
+        $('days').textContent=active};
+        let lock=null;
+        async function awake(on){try{if(on){if(!lock){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}}else if(lock){await lock.release()}}catch(e){}}
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden&&stopActive)awake(true)});
+        function next(i){const a=[...document.querySelectorAll('#list section')],n=a.slice(i+1).concat(a.slice(0,i)).find(e=>!e.classList.contains('done'));if(n)n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+        const resets=[];
+        X.forEach(([name,text,type,doses],i)=>{
+        const el=document.createElement('section');
+        el.innerHTML=`<h2>${i+1}. ${name}</h2><p>${text}</p><div class="row doses"></div><output></output><small></small><div class="row"><button class="go"></button><button class="reset">Reset</button></div>`;
+        const [steps,body,move]=H[i];
+        el.insertAdjacentHTML('beforeend',`<details><summary>How to do it</summary><svg viewBox="0 0 200 115" role="img" aria-label="${name} illustration" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path stroke="currentColor" d="${body}"/><path stroke="var(--acc)" d="${move}"/></svg><ol>${steps.map(t=>'<li>'+t+'</li>').join('')}</ol></details>`);
+        if(i===9)document.getElementById('list').insertAdjacentHTML('beforeend','<div class="extra"><h2>Extra, not on your sheet</h2><p>Short foot and hip exercises, based on research on flexible flatfoot. Repetition counts here are my suggestion. Skip and ask a physiotherapist if your flatfoot is stiff or painful.</p></div>');
+        document.getElementById('list').append(el);
+        const $=q=>el.querySelector(q),out=$('output'),note=$('small'),go=$('.go');
+        let dose=doses.includes(s.dose[i])?s.dose[i]:doses[0],tick=null,rep,phase,left,end;
+        const unit=type==='time'?' min':i===4?' objects':' times';
+        const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+        function show(){
+        el.classList.toggle('done',!!s.done[i]);
+        if(type==='time'){out.textContent=fmt(Math.ceil(left/1000));note.textContent=s.done[i]?'Done':'Time left'}
+        else{out.textContent=rep+' / '+dose;note.textContent=s.done[i]?'Done':type==='count'?'Tap after each one':!tick?'Holds completed':phase==='prep'?'Get ready: '+Math.ceil(left/1000):phase==='hold'?'Hold: '+Math.ceil(left/1000):'Relax: '+Math.ceil(left/1000)}
+        go.textContent=type==='count'?'Count one':tick?'Pause':s.done[i]?'Start again':'Start';
+        }
+        function pause(){if(tick){if(end)left=Math.max(0,end-Date.now());clearInterval(tick);tick=null;if(stopActive===pause){stopActive=null;awake(false)}show()}}
+        function reset(){pause();rep=0;phase='ready';left=type==='time'?dose*60000:0;show()}
+        function finish(){pause();s.done[i]=true;save();beep(1320);try{navigator.vibrate([200,100,200])}catch(e){}total();show();next(i)}
+        function step(){
+        left=end-Date.now();
+        if(left<=0){
+        if(type==='time'){left=0;return finish()}
+        if(phase==='hold'){rep++;beep(520);if(rep>=dose)return finish();phase='rest';end=Date.now()+3000}
+        else{phase='hold';beep();end=Date.now()+5000}
+        left=end-Date.now();
+        }
+        show();
+        }
+        go.onclick=()=>{
+        if(s.done[i]){s.done[i]=false;save();total();reset()}
+        if(type==='count'){rep++;if(rep>=dose)finish();else show();return}
+        if(tick)return pause();
+        if(stopActive)stopActive();
+        try{audio=audio||new AudioContext();audio.resume()}catch(e){}
+        if(type==='hold'&&(phase==='ready'||left<=0)){phase='prep';left=3000}
+        end=Date.now()+left;tick=setInterval(step,200);stopActive=pause;awake(true);show();
+        };
+        const clear=()=>{s.done[i]=false;reset()};
+        $('.reset').onclick=()=>{clear();save();total()};
+        resets.push(clear);
+        doses.forEach(d=>{const b=document.createElement('button');b.textContent=d+unit;b.setAttribute('aria-pressed',d===dose);
+        b.onclick=()=>{if(d===dose)return;dose=d;s.dose[i]=d;el.querySelectorAll('.doses button').forEach(x=>x.setAttribute('aria-pressed',x===b));clear();save();total()};
+        $('.doses').append(b)});
+        reset();
+        if(s.done[i]){rep=dose;left=0;show()}
+        });
+        document.querySelectorAll('#levels button').forEach(b=>b.onclick=()=>document.querySelectorAll('.doses').forEach(r=>r.children[Math.min(+b.dataset.l,r.children.length-1)].click()));
+        document.getElementById('clear').onclick=()=>{resets.forEach(f=>f());save();total()};
+        total();
+        </script>
+    </body>
+</html>
